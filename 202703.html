@@ -1,504 +1,1024 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>2027 上海換證 ＆ 雲南大理 8日行（完整手冊）</title>
-<style>
-  :root {
-    --primary: #1e5f74;
-    --secondary: #133b5c;
-    --accent: #e07a5f;
-    --bg: #f4f7f8;
-    --card-bg: #ffffff;
-    --text-main: #222831;
-    --text-muted: #5c6773;
-    --border: #e1e8ed;
-    --tag-bg: #e6f2f5;
-    --warn-bg: #fff8f6;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
-    background-color: var(--bg);
-    color: var(--text-main);
-    line-height: 1.65;
-    font-size: 16px;
-    padding-bottom: 48px;
-  }
-  header {
-    background: linear-gradient(135deg, var(--secondary), var(--primary));
-    color: #fff;
-    padding: 28px 20px 24px;
-    border-bottom-left-radius: 24px;
-    border-bottom-right-radius: 24px;
-    box-shadow: 0 4px 12px rgba(19, 59, 92, 0.15);
-  }
-  header h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 6px; }
-  header p { font-size: 14px; opacity: 0.92; }
-  .quick-nav {
-    display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px 4px;
-    -webkit-overflow-scrolling: touch;
-  }
-  .quick-nav a {
-    flex-shrink: 0; text-decoration: none; font-size: 13px; font-weight: 700;
-    color: var(--secondary); background: #fff; border: 1px solid var(--border);
-    padding: 6px 12px; border-radius: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-  }
-  .container { max-width: 680px; margin: 0 auto; padding: 12px 16px 16px; }
-  .section-title {
-    font-size: 18px; font-weight: 700; color: var(--secondary);
-    margin: 24px 0 12px; display: flex; align-items: center; gap: 8px;
-  }
-  .section-title::before {
-    content: ""; display: inline-block; width: 5px; height: 20px;
-    background: var(--accent); border-radius: 3px;
-  }
-  .card {
-    background: var(--card-bg);
-    border-radius: 16px;
-    padding: 18px;
-    margin-bottom: 14px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-    border: 1px solid var(--border);
-  }
-  .card h3 { font-size: 16px; color: var(--secondary); margin-bottom: 8px; }
-  .flight-row {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 10px 0; border-bottom: 1px dashed var(--border);
-  }
-  .flight-row:last-child { border-bottom: none; padding-bottom: 0; }
-  .flight-code {
-    background: var(--tag-bg); color: var(--primary);
-    font-weight: 700; font-size: 13px; padding: 3px 8px; border-radius: 6px;
-  }
-  .flight-time { font-weight: 700; font-size: 16px; color: var(--text-main); margin: 4px 0; }
-  .flight-route { font-size: 14px; color: var(--text-muted); }
-  .alert-box {
-    background: var(--warn-bg); border-left: 4px solid var(--accent);
-    padding: 16px; border-radius: 12px; margin-bottom: 14px;
-    border-top: 1px solid #f5ddd7; border-right: 1px solid #f5ddd7; border-bottom: 1px solid #f5ddd7;
-  }
-  .alert-box h3 { color: var(--accent); font-size: 16px; margin-bottom: 8px; }
-  .sub-list { padding-left: 20px; margin: 6px 0 10px; font-size: 14.5px; color: var(--text-main); }
-  .sub-list li { margin-bottom: 5px; }
-  .checklist { list-style: none; margin-top: 6px; }
-  .checklist li {
-    padding: 8px 0; border-bottom: 1px solid #f0f0f0;
-    display: flex; align-items: flex-start; gap: 10px; font-size: 15px;
-  }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] {
-    width: 20px; height: 20px; margin-top: 3px; accent-color: var(--primary); flex-shrink: 0;
-  }
-  .step-list { list-style: none; counter-reset: step-counter; margin-top: 8px; }
-  .step-item {
-    counter-increment: step-counter;
-    position: relative;
-    padding: 12px 12px 12px 46px;
-    margin-bottom: 10px;
-    background: #f8fafb;
-    border-radius: 12px;
-    border: 1px solid #e3ecef;
-    font-size: 14.5px;
-  }
-  .step-item:last-child { margin-bottom: 0; }
-  .step-item::before {
-    content: counter(step-counter);
-    position: absolute; left: 12px; top: 13px;
-    width: 24px; height: 24px; border-radius: 50%;
-    background: var(--primary); color: #fff;
-    font-size: 13px; font-weight: 700;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .step-title { font-weight: 700; color: var(--secondary); font-size: 15px; display: block; margin-bottom: 3px; }
-  .step-meta { font-size: 13px; color: var(--accent); font-weight: 600; display: block; margin-bottom: 4px; }
-  .day-header {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
-  }
-  .day-badge {
-    background: var(--primary); color: #fff; font-weight: 700;
-    font-size: 14px; padding: 4px 12px; border-radius: 20px;
-  }
-  .day-loc { font-size: 14px; font-weight: 600; color: var(--accent); }
-  .timeline { position: relative; padding-left: 18px; border-left: 2px solid #d0e1e7; }
-  .tl-item { position: relative; margin-bottom: 14px; }
-  .tl-item:last-child { margin-bottom: 0; }
-  .tl-item::before {
-    content: ""; position: absolute; left: -24px; top: 6px;
-    width: 10px; height: 10px; border-radius: 50%; background: var(--primary);
-    border: 2px solid #fff; box-shadow: 0 0 0 2px #d0e1e7;
-  }
-  .tl-time { font-weight: 700; font-size: 14px; color: var(--primary); }
-  .tl-desc { font-size: 15px; color: var(--text-main); margin-top: 2px; }
-  .hotel-tag {
-    margin-top: 12px; padding: 10px 12px; background: #f8fafb;
-    border-radius: 10px; font-size: 14px; color: var(--secondary);
-    border: 1px solid #e3ecef;
-  }
-  .hotel-tag strong { color: var(--primary); }
-  .info-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-  .info-item { background: #f8fafb; padding: 12px; border-radius: 10px; font-size: 14px; }
-  .info-item strong { display: block; color: var(--secondary); font-size: 15px; margin-bottom: 4px; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>2027 深圳辦事＋大理昆明上海全攻略</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0284c7;
+      --primary-light: #e0f2fe;
+      --teal: #0d9488;
+      --teal-light: #ccfbf1;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --rose: #be123c;
+      --rose-bg: #ffe4e6;
+      --indigo: #4338ca;
+      --indigo-bg: #e0e7ff;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.65;
+      padding-bottom: 48px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #0369a1 55%, #0d9488 100%);
+      color: #fff;
+      padding: 24px 18px 20px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      line-height: 1.35;
+      font-weight: 800;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Sticky Nav */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .nav-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      display: inline-block;
+      padding: 6px 13px;
+      margin-right: 6px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .nav-pill:active,
+    .nav-pill.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Container */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 12px 0;
+    }
+
+    /* Section Title */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 22px 4px 10px;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .day-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+    }
+
+    .day-badge.teal { background: var(--teal); }
+    .day-badge.indigo { background: var(--indigo); }
+    .day-badge.rose { background: var(--rose); }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    /* Flight Card */
+    .flight-item {
+      padding: 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 10px;
+    }
+    .flight-item:last-child { margin-bottom: 0; }
+
+    .flight-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 0.86rem;
+    }
+
+    .flight-code {
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .flight-price {
+      background: var(--teal-light);
+      color: #0f766e;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .flight-route {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 6px 0;
+    }
+
+    .airport-box {
+      flex: 1;
+    }
+    .airport-box.right { text-align: right; }
+
+    .time-big {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .airport-name {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .flight-arrow {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      min-width: 78px;
+    }
+
+    .flight-arrow span {
+      display: block;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Alert Boxes */
+    .alert {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      margin: 10px 0;
+    }
+    .alert strong { display: block; margin-bottom: 3px; }
+    .alert-warn { background: var(--amber-bg); color: #78350f; border-left: 4px solid #d97706; }
+    .alert-danger { background: var(--rose-bg); color: #881337; border-left: 4px solid #e11d48; }
+    .alert-info { background: var(--primary-light); color: #0c4a6e; border-left: 4px solid #0284c7; }
+    .alert-tip { background: var(--teal-light); color: #134e4a; border-left: 4px solid #0d9488; }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 20px;
+      margin: 8px 0;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: #cbd5e1;
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .tl-item:last-child { margin-bottom: 0; }
+
+    .tl-dot {
+      position: absolute;
+      left: -19px;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px var(--primary-light);
+    }
+
+    .tl-dot.teal { background: var(--teal); box-shadow: 0 0 0 2px var(--teal-light); }
+    .tl-dot.amber { background: #d97706; box-shadow: 0 0 0 2px var(--amber-bg); }
+    .tl-dot.rose { background: #e11d48; box-shadow: 0 0 0 2px var(--rose-bg); }
+
+    .tl-time {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .tl-time.teal { color: var(--teal); }
+
+    .tl-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: #0f172a;
+    }
+
+    .tl-desc {
+      font-size: 0.93rem;
+      color: #334155;
+    }
+
+    /* Metro Badges */
+    .metro {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 2px;
+      vertical-align: middle;
+    }
+    .m1 { background: #00a651; }
+    .m2 { background: #f58220; }
+    .m3 { background: #00a0e9; }
+    .m4 { background: #e60012; }
+    .m6 { background: #009999; }
+    .m7 { background: #004ea2; }
+    .m11 { background: #6b2d82; }
+    .km2 { background: #0284c7; }
+    .sh2 { background: #84cc16; color: #1a2e05; }
+
+    /* Interactive Checklist */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 8px;
+      border-bottom: 1px solid #f1f5f9;
+      cursor: pointer;
+    }
+    .checklist-item:last-child { border-bottom: none; }
+
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .checklist-item span {
+      font-size: 0.94rem;
+      transition: color 0.2s;
+    }
+
+    .checklist-item input:checked + span {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
+    /* Grid for Hotel / Apps */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .sub-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .sub-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      color: #0f172a;
+    }
+
+    ul.clean {
+      margin: 6px 0;
+      padding-left: 18px;
+    }
+    ul.clean li {
+      margin-bottom: 5px;
+      font-size: 0.92rem;
+    }
+
+    .btn-reset {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
 
-<header>
-  <h1>2027 上海換證 ＆ 雲南大理 8日行</h1>
-  <p>2027/03/17 (三) － 03/24 (三) ｜ 駕照期滿轉入換證 ＋ 洱海慢遊</p>
-</header>
+  <header class="hero">
+    <div class="hero-tag">2027/03/20 (六) — 03/28 (日) ・ 9天8夜</div>
+    <h1>深圳辦事 ✕ 大理慢旅 ✕ 上海快閃</h1>
+    <p>上午跑銀行辦卡改號、下午逛華強北修機、週一換駕照、大理洱海環湖全指南</p>
+  </header>
 
-<div class="quick-nav">
-  <a href="#flights">航班總覽</a>
-  <a href="#license">換證攻略與流程</a>
-  <a href="#hotels">住宿建議</a>
-  <a href="#itinerary">每日行程</a>
-  <a href="#tips">行前提醒</a>
-</div>
+  <nav class="nav-wrap" aria-label="快速導覽">
+    <a class="nav-pill" href="#checklist">✅ 必備清單</a>
+    <a class="nav-pill" href="#flights">✈️ 航班總覽</a>
+    <a class="nav-pill" href="#hotels">🏨 住宿建議</a>
+    <a class="nav-pill" href="#day1">3/20(六) 抵深</a>
+    <a class="nav-pill" href="#day2">3/21(日) 銀行/華強北</a>
+    <a class="nav-pill" href="#day3">3/22(一) 換駕照飛昆明</a>
+    <a class="nav-pill" href="#dali">3/23-26 大理昆明</a>
+    <a class="nav-pill" href="#shanghai">3/27-28 上海返台</a>
+    <a class="nav-pill" href="#apps">📱 必備App</a>
+  </nav>
 
-<div class="container">
+  <main class="container">
 
-  <!-- 航班總覽 -->
-  <div id="flights" class="section-title">航班時刻總覽</div>
-  <div class="card">
-    <div class="flight-row">
-      <div>
-        <span class="flight-code">3/17 東方航空 MU5006</span>
-        <div class="flight-time">18:40 TPE T2 ➔ 20:25 PVG T1</div>
-        <div class="flight-route">台北桃園 T2 飛往 上海浦東 T1</div>
+    <!-- 必備清單 -->
+    <h2 class="section-title" id="checklist">✅ 出發前必帶證件與物品（可點擊勾選）</h2>
+    <div class="card">
+      <div class="card-header" style="margin-bottom: 6px; padding-bottom: 8px;">
+        <div>
+          <p class="card-title" style="font-size: 1rem;">資料核對表（自動記憶在手機）</p>
+        </div>
+        <button class="btn-reset" onclick="resetChecks()">重置勾選</button>
+      </div>
+      <div id="checklist-container">
+        <label class="checklist-item"><input type="checkbox" data-id="c1"><span><strong>台胞證正本</strong>（務必確認有效期限，辦電話卡、銀行、換駕照、高鐵全靠它）</span></label>
+        <label class="checklist-item"><input type="checkbox" data-id="c2"><span><strong>大陸舊駕駛證正副本原件</strong>（原核發地：福建廈門）</span></label>
+        <label class="checklist-item"><input type="checkbox" data-id="c3"><span><strong>《境外人員臨時住宿登記表》</strong>（入住深圳飯店時，務必請櫃檯列印並蓋章！週一辦駕照用）</span></label>
+        <label class="checklist-item"><input type="checkbox" data-id="c4"><span><strong>華為 Mate 20 X</strong>（需維修電源開關鍵，建議先備份重要資料）</span></label>
+        <label class="checklist-item"><input type="checkbox" data-id="c5"><span><strong>工行／建行實體銀行卡 ＋ 貸款帳號／合約截圖</strong>（若有舊門號SIM卡且還能收簡訊務必帶上）</span></label>
+        <label class="checklist-item"><input type="checkbox" data-id="c6"><span><strong>白底一寸免冠彩照 3～4 張</strong>（沒帶也可在深圳車管所旁照相館現拍＋取數碼回執）</span></label>
+        <label class="checklist-item"><input type="checkbox" data-id="c7"><span><strong>交管 12123 App 確認</strong>（出發前先查廈門駕照是否有未處理交通違章，必須清零才能換證）</span></label>
+        <label class="checklist-item"><input type="checkbox" data-id="c8"><span><strong>過渡網路與支付準備</strong>（開通台灣門號漫遊或買2天大陸eSIM；支付寶／微信先綁定台灣信用卡）</span></label>
       </div>
     </div>
-    <div class="flight-row">
-      <div>
-        <span class="flight-code">3/18 東方航空 MU5437</span>
-        <div class="flight-time">14:50 PVG T1 ➔ 18:35 KMG</div>
-        <div class="flight-route">上海浦東 T1 飛往 昆明長水</div>
-      </div>
-    </div>
-    <div class="flight-row">
-      <div>
-        <span class="flight-code">3/24 東方航空 MU5801</span>
-        <div class="flight-time">08:00 KMG ➔ 10:55 SHA T2</div>
-        <div class="flight-route">昆明長水 飛往 上海虹橋 T2（需轉航廈至 T1）</div>
-      </div>
-    </div>
-    <div class="flight-row">
-      <div>
-        <span class="flight-code">3/24 東方航空 MU5097</span>
-        <div class="flight-time">14:10 SHA T1 ➔ 16:15 TSA T1</div>
-        <div class="flight-route">上海虹橋 T1 飛往 台北松山 T1</div>
-      </div>
-    </div>
-  </div>
 
-  <!-- 換證攻略與詳細流程 -->
-  <div id="license" class="section-title">3/18 上午上海換證攻略與流程</div>
+    <!-- 航班總覽 -->
+    <h2 class="section-title" id="flights">✈️ 2027年航班資訊總覽</h2>
+    <div class="card">
+      <div class="alert alert-tip" style="margin-top:0;">
+        <strong>📅 2027年3月日曆與營業日確認</strong>
+        2027/3/20(六)～3/28(日) 非大陸連假或調休日：<strong>3/21(日) 為正常週日</strong>（銀行多為部分網點輪休營業、華強北商場全開）；<strong>3/22(一) 為正常上班日</strong>（車管所、醫院體檢、工行個貸部門皆正常辦公）。
+      </div>
 
-  <div class="alert-box">
-    <h3>核心提醒：走「線下窗口」當場拿證，勿在 12123 線上申請郵寄</h3>
-    <p style="font-size: 14px; color: #333; margin-bottom: 8px;">
-      原廈門核發駕照可直接於上海辦理<strong>「異地轉入＋期滿換證」</strong>合併業務。全國「交管12123」App 線上申請只能走快遞郵寄（需 2–3 工作天），且一旦鎖定線上申請會影響現場辦理；<strong>線下窗口預約請使用「隨申辦」小程式／App</strong>，且港澳台人士若遇線上系統限制，亦可直接前往現場「境外人員專窗」辦理。
-    </p>
-    <div class="info-item" style="background:#fff; border:1px solid #f2d7d0;">
-      <strong>📍 推薦辦理點：上海市公安局交警總隊車輛管理所三分所</strong>
-      地址：浦東新區康橋鎮滬南公路 2638 號（距浦東 T1 車程約 25–30 分鐘，打車約 80–100 RMB）<br>
-      受理時間：週一至週六 09:00 起（建議 08:45 到達，全程約 40–60 分鐘當場領證）
-    </div>
-  </div>
+      <div class="flight-item">
+        <div class="flight-top">
+          <span class="flight-code">第1段・2027/3/20 (六) 香港快運 UO133</span>
+          <span class="flight-price">TWD 1,840 / 人</span>
+        </div>
+        <div class="flight-route">
+          <div class="airport-box">
+            <div class="time-big">14:55</div>
+            <div class="airport-name">高雄 KHH・I 航廈</div>
+          </div>
+          <div class="flight-arrow"><span>1h 40m</span>✈ ──→</div>
+          <div class="airport-box right">
+            <div class="time-big">16:35</div>
+            <div class="airport-name">香港 HKG・T1</div>
+          </div>
+        </div>
+      </div>
 
-  <div class="card">
-    <h3>一、 行前預約與 12123 使用方式（3/12–3/14 操作）</h3>
-    <p style="font-size: 14.5px; color: var(--text-muted); margin-bottom: 8px;">
-      <strong>1. 微信「隨申辦」小程式預約線下窗口：</strong>
-    </p>
-    <ol class="sub-list">
-      <li>微信搜尋並開啟<strong>「隨申辦」</strong>小程式（或下載「隨申辦市民雲」App）。</li>
-      <li>於「我的」選擇「台灣居民來往大陸通行證」完成實名認證。</li>
-      <li>首頁搜尋<strong>「上海交警」</strong>進入專區，點選「車駕管業務預約」➔「駕駛證業務預約」。</li>
-      <li>業務選<strong>「駕駛證期滿換證（含轉入）」</strong>，網點選<strong>「車輛管理所三分所（浦東新區滬南公路2638號）」</strong>。</li>
-      <li>預約 <strong>2027/03/18 09:00–10:00</strong> 時段並截圖保存憑證。</li>
-    </ol>
-    <p style="font-size: 14.5px; color: var(--text-muted); margin-top: 10px;">
-      <strong>2. 「交管12123」App 正確用法：</strong>僅用於提前以台胞證＋大陸手機號登入，確認原廈門駕照狀態為「正常」（無未處理違章、無記滿12分或逾期超1年）；<strong>請勿在 App 內直接提交期滿換證申請</strong>。
-    </p>
-  </div>
+      <div class="flight-item">
+        <div class="flight-top">
+          <span class="flight-code">第2段・2027/3/22 (一) 祥鵬航空 8L9890</span>
+          <span class="flight-price">TWD 3,467 / 人</span>
+        </div>
+        <div class="flight-route">
+          <div class="airport-box">
+            <div class="time-big">23:05</div>
+            <div class="airport-name">深圳寶安 SZX・T3</div>
+          </div>
+          <div class="flight-arrow"><span>2h 35m</span>✈ ──→</div>
+          <div class="airport-box right">
+            <div class="time-big">01:40 <small>+1</small></div>
+            <div class="airport-name">昆明長水 KMG（3/23 週二凌晨）</div>
+          </div>
+        </div>
+        <div style="font-size:0.82rem; color:#b45309; margin-top:4px;">💡 祥鵬航空屬低成本航空系，請確認購票是否含免費託運行李額度。</div>
+      </div>
 
-  <div class="card">
-    <h3>二、 3/18 上午現場辦理 5 步驟</h3>
-    <ol class="step-list">
-      <li class="step-item">
-        <span class="step-meta">出發前於酒店櫃檯確認</span>
-        <span class="step-title">核對隨身證件與住宿登記單</span>
-        備妥<strong>台胞證正本</strong>、<strong>廈門核發原駕駛證正本</strong>、<strong>《境外人員臨時住宿登記單》紙本（需有酒店蓋章）</strong>、可收簡訊的大陸手機，以及微信／支付寶餘額。
-      </li>
-      <li class="step-item">
-        <span class="step-meta">4號樓二樓自助區（約 15–20 分鐘）</span>
-        <span class="step-title">一站式自助體檢與拍照</span>
-        前往 4 號樓二樓完成白底證件照拍攝（<strong>勿穿白色或淺色上衣</strong>）及視力、辨色力、聽力、身高檢測，數據自動聯網傳輸。
-      </li>
-      <li class="step-item">
-        <span class="step-meta">1號樓一樓受理大廳（約 10 分鐘）</span>
-        <span class="step-title">取號並前往境外人員專窗</span>
-        至 1 號樓一樓導服台出示台胞證或預約碼取號，前往<strong>境外／港澳台人員受理窗口（通常為 32–37 號窗口區域）</strong>排隊。
-      </li>
-      <li class="step-item">
-        <span class="step-meta">向窗口明確說明「異地轉入＋期滿換證」</span>
-        <span class="step-title">遞交資料、審核與簽字</span>
-        交出證件與住宿登記單，核對系統列印的《機動車駕駛證申請表》個人資料與聯繫地址無誤後簽字。
-      </li>
-      <li class="step-item">
-        <span class="step-meta">全程約 10–15 分鐘內製證完成</span>
-        <span class="step-title">繳費並當場領取新駕照</span>
-        微信或支付寶繳納 <strong>10 元人民幣工本費</strong>，舊證回收，於發證窗口領取全新的上海核發駕駛證；「交管12123」電子駕照亦會同步更新。
-      </li>
-    </ol>
-    <p style="font-size: 13.5px; color: var(--text-muted); margin-top: 12px;">
-      ※ 提醒：期滿換證一般於到期前 90 日內辦理；若逾期未滿 1 年仍可直接換證，逾期 1 年以上未滿 3 年則須加考科目一。最晚 <strong>11:30</strong> 出發前往浦東 T1，確保 12:15 前抵達機場。
-    </p>
-  </div>
+      <div class="flight-item">
+        <div class="flight-top">
+          <span class="flight-code">第3段・2027/3/27 (六) 吉祥航空 HO1100</span>
+          <span class="flight-price">上海轉機 16h 15m</span>
+        </div>
+        <div class="flight-route">
+          <div class="airport-box">
+            <div class="time-big">13:45</div>
+            <div class="airport-name">昆明長水 KMG</div>
+          </div>
+          <div class="flight-arrow"><span>3h 00m</span>✈ ──→</div>
+          <div class="airport-box right">
+            <div class="time-big">16:45</div>
+            <div class="airport-name">上海浦東 PVG・T2</div>
+          </div>
+        </div>
+        <div class="alert alert-danger" style="margin:8px 0 0; padding:8px 10px; font-size:0.84rem;">
+          <strong>⚠️ 重要提醒：上海浦東須領取行李，並於隔早重新託運！</strong>
+        </div>
+      </div>
 
-  <div class="card">
-    <h3>三、 換證物品勾選清單</h3>
-    <ul class="checklist">
-      <li><input type="checkbox"><span><strong>台胞證正本</strong>（有效期限內）</span></li>
-      <li><input type="checkbox"><span><strong>原大陸機動車駕駛證正本</strong>（廈門核發）</span></li>
-      <li><input type="checkbox"><span><strong>境外人員臨時住宿登記單</strong>（3/17 入住上海酒店時務必請櫃檯列印蓋章）</span></li>
-      <li><input type="checkbox"><span><strong>大陸手機號碼</strong>（接收簡訊驗證碼與交管 12123 通知）</span></li>
-      <li><input type="checkbox"><span><strong>白底 1 吋免冠彩照 3 張</strong>（亦可現場使用自助拍照機拍攝，勿穿白色上衣）</span></li>
-      <li><input type="checkbox"><span><strong>微信支付 / 支付寶</strong>（體檢費與工本費 10 元）</span></li>
-    </ul>
-  </div>
+      <div class="flight-item">
+        <div class="flight-top">
+          <span class="flight-code">第4段・2027/3/28 (日) 吉祥航空 HO1309</span>
+          <span class="flight-price">返台班機</span>
+        </div>
+        <div class="flight-route">
+          <div class="airport-box">
+            <div class="time-big">09:00</div>
+            <div class="airport-name">上海浦東 PVG・T2</div>
+          </div>
+          <div class="flight-arrow"><span>2h 00m</span>✈ ──→</div>
+          <div class="airport-box right">
+            <div class="time-big">11:00</div>
+            <div class="airport-name">台北桃園 TPE・T1</div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-  <!-- 住宿策略 -->
-  <div id="hotels" class="section-title">全程住宿區域建議</div>
-  <div class="card">
-    <div class="info-grid">
-      <div class="info-item">
-        <strong>D1 (3/17) 上海：浦東機場周邊 / 地鐵川沙站附近</strong>
-        晚間 20:25 落地後快速入住並索取「住宿登記單」，隔天一早打車去車管所三分所與回機場皆順路。
-      </div>
-      <div class="info-item">
-        <strong>D2 (3/18) 昆明：昆明火車站周邊</strong>
-        18:35 落地後搭機場快線或地鐵直達昆明站，隔天一早步行進站搭高鐵去大理，最省時。
-      </div>
-      <div class="info-item">
-        <strong>D3–D4 (3/19–3/20) 大理古城：南門或西門周邊（連住2晚）</strong>
-        逛古城夜市、吃白族美食最方便，周邊租車點多，新駕照立刻派上用場。
-      </div>
-      <div class="info-item">
-        <strong>D5–D6 (3/21–3/22) 洱海海景：雙廊古鎮 或 海東文筆村（連住2晚）</strong>
-        正對蒼山與洱海第一排海景民宿，享受看海、喝咖啡、賞日落的度假感。
-      </div>
-      <div class="info-item">
-        <strong>D7 (3/23) 昆明：長水機場附近酒店（含免費接送機）</strong>
-        隔天 08:00 早班機需 06:00 抵達機場，住機場旁步行或接駁車 5–10 分鐘即達。
-      </div>
-    </div>
-  </div>
+    <!-- 住宿策略 -->
+    <h2 class="section-title" id="hotels">🏨 各城市住宿最佳落腳點建議</h2>
+    <div class="card">
+      <div class="grid-2">
+        <div class="sub-box">
+          <h4>📍 深圳（3/20 六、3/21 日 兩晚）</h4>
+          <p style="font-size:0.88rem; margin:0 0 6px;"><strong>首選：老街站（東門）或湖貝站／大劇院站周邊</strong><br>次選：華強北站／車公廟站</p>
+          <ul class="clean">
+            <li>週日上午步行或搭1站即達<strong>中國移動、工行東門、建行</strong>，搶早最省時。</li>
+            <li>辦完銀行從老街／湖貝搭 <span class="metro m1">1號線</span> 或 <span class="metro m2">2號線</span> 僅 3 站直達華強北。</li>
+            <li>3/22(一) 去西麗車管所與寶安機場可轉 <span class="metro m7">7號線</span> 與 <span class="metro m11">11號線</span>，效率最高。</li>
+          </ul>
+        </div>
 
-  <!-- 每日詳細行程 -->
-  <div id="itinerary" class="section-title">每日詳細行程規劃</div>
+        <div class="sub-box">
+          <h4>📍 昆明過渡（3/23 二凌晨 & 3/26 五一晚）</h4>
+          <p style="font-size:0.88rem; margin:0 0 6px;"><strong>3/23(二) 凌晨 01:40 落地：</strong></p>
+          <ul class="clean">
+            <li><strong>最省時：</strong>直接叫滴滴（約35分/80元）住<strong>「昆明火車站」旁酒店</strong>，睡到 08:30 下樓直接搭高鐵去大理！</li>
+            <li><strong>最省錢：</strong>住長水機場旁酒店（多數含免費24h接機），隔早搭地鐵 <span class="metro m6">6號線</span> 轉 <span class="metro km2">2號線</span> 去昆明站。</li>
+            <li><strong>3/26(五) 返程夜：</strong>住<strong>東風廣場／塘子巷／翠湖</strong>，隔天直接 <span class="metro m6">6號線</span> 直達機場。</li>
+          </ul>
+        </div>
 
-  <!-- Day 1 -->
-  <div class="card">
-    <div class="day-header">
-      <span class="day-badge">Day 1 ｜ 3/17 (三)</span>
-      <span class="day-loc">台北 ➔ 上海浦東</span>
-    </div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-time">18:40 - 20:25</div>
-        <div class="tl-desc">搭乘 MU5006 從桃園機場 T2 飛抵上海浦東機場 T1。</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">21:15</div>
-        <div class="tl-desc">辦理酒店入住，<strong>務必請櫃檯立即上傳住宿登記並列印紙本蓋章</strong>（隔天換證必備）。</div>
-      </div>
-    </div>
-    <div class="hotel-tag"><strong>住宿：</strong>上海浦東機場周邊或川沙地鐵站附近酒店</div>
-  </div>
+        <div class="sub-box">
+          <h4>📍 大理（3/23 二、24 三、25 四 三晚）</h4>
+          <p style="font-size:0.88rem; margin:0 0 6px;"><strong>首選：大理古城南門／人民路／葉榆路</strong></p>
+          <ul class="clean">
+            <li><strong>交通吃喝最便利：</strong>進出火車站巴士多、叫車容易、晚上餐廳與夜市選擇多，租電動車或包車環洱海最順。</li>
+            <li><strong>才村／龍龕碼頭（次選）：</strong>洱海西岸旁適合看日出、安靜民宿，進古城約12分鐘車程。</li>
+            <li><strong>雙廊古鎮（景觀佳但較遠）：</strong>距高鐵站約50分鐘，較適合純放空度假。</li>
+          </ul>
+        </div>
 
-  <!-- Day 2 -->
-  <div class="card">
-    <div class="day-header">
-      <span class="day-badge">Day 2 ｜ 3/18 (四)</span>
-      <span class="day-loc">上海換證 ➔ 飛往昆明</span>
-    </div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-time">08:15</div>
-        <div class="tl-desc">退房並攜帶行李，打車前往<strong>上海車管所三分所</strong>（滬南公路2638號）。</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">09:00 - 10:30</div>
-        <div class="tl-desc">完成自助體檢、拍照與境外專窗「轉入＋期滿換證」，當場領取新駕照。</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">11:30 - 12:15</div>
-        <div class="tl-desc">返回浦東機場 T1，享用午餐並辦理登機與安檢。</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">14:50 - 18:35</div>
-        <div class="tl-desc">搭乘 MU5437 飛抵昆明長水機場，轉乘地鐵或機場巴士前往市區。</div>
+        <div class="sub-box">
+          <h4>📍 上海（3/27 六 一晚）</h4>
+          <p style="font-size:0.88rem; margin:0 0 6px;"><strong>3/28(日) 早班機 09:00 起飛，06:40 須到 T2</strong></p>
+          <ul class="clean">
+            <li><strong>最安穩首選：大眾空港賓館</strong>（就在浦東T1/T2連廊中間，走路登機）或機場旁帶早班接駁車酒店。行李先放酒店，輕裝去外灘看夜景。</li>
+            <li><strong>進市區住宿：</strong>住 <span class="metro sh2">2號線</span> 龍陽路／南京東路旁，隔天 06:00 叫車去浦東約 40 分鐘（或 06:45 後搭磁浮）。</li>
+          </ul>
+        </div>
       </div>
     </div>
-    <div class="hotel-tag"><strong>住宿：</strong>昆明火車站周邊酒店（晚餐可品嚐正宗雲南過橋米線）</div>
-  </div>
 
-  <!-- Day 3 -->
-  <div class="card">
-    <div class="day-header">
-      <span class="day-badge">Day 3 ｜ 3/19 (五)</span>
-      <span class="day-loc">昆明 ➔ 大理古城</span>
+    <!-- Day 1 -->
+    <h2 class="section-title" id="day1">🗓️ 每日詳細時間與地鐵路線</h2>
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <span class="day-badge">DAY 1・2027/03/20 (六)</span>
+          <h3 class="card-title">高雄飛香港 ➔ 過關進深圳</h3>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">14:55 – 16:35</div>
+          <div class="tl-title">高雄 KHH ✈ 香港 HKG T1 (UO133)</div>
+          <div class="tl-desc">下機後領行李、入境香港大廳（約 17:15 出關）。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">17:20 – 19:15</div>
+          <div class="tl-title">香港機場 ➔ 深圳酒店（推薦兩條順暢路線）</div>
+          <div class="tl-desc">
+            <strong>路線 A（最穩、便宜）：機場巴士＋東鐵過關</strong><br>
+            機場地面運輸中心搭巴士 <strong>A43 / A43P</strong> 至「上水站」（約45分）➔ 轉港鐵東鐵線 1 站至<strong>「羅湖站」</strong>過關（通關約20-30分）➔ 過關後直接就是深圳地鐵 <span class="metro m1">1號線</span> 羅湖站，搭 2 站到<strong>老街站（東門）</strong>或 3 站到<strong>大劇院站</strong>。<br>
+            <strong>路線 B（免換車）：跨境直通巴士</strong><br>
+            香港機場一號客運大樓客運大堂買「環島中港通 / 永東巴士」直達車至「深圳灣口岸」或「皇崗口岸 / 羅湖市區」（約 75–90 分鐘）。
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-time teal">19:30 以後</div>
+          <div class="tl-title">入住飯店＋取得《臨時住宿登記表》＋（可順便確認移動營業廳）</div>
+          <div class="tl-desc">
+            Check-in 時先跟櫃檯說：「<strong>我持台胞證，週一（3/22）要換大陸駕照，請幫我列印並蓋章《境外人員臨時住宿登記表》</strong>」。<br>
+            <em>省時小撇步：</em>若 19:45 前安頓好，可先看飯店旁「中國移動自辦營業廳」是否還開著（部分營業至20:30/21:00），若週六晚就能先買好新電話卡，週日一早就能直接去銀行排第一個！若已打烊則週日 09:00 準時去辦。
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-time">09:00 - 11:00</div>
-        <div class="tl-desc">搭乘高鐵動車由昆明站前往大理站（車程約 2 小時，建議提前於 12306 App 購票）。</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">12:00</div>
-        <div class="tl-desc">抵達大理古城入住放行李，中午品嚐白族酸辣魚、乳扇、餌塊。</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">14:30 - 18:00</div>
-        <div class="tl-desc">漫步<strong>大理古城</strong>（復興路、人民路、洋人街、五華樓），傍晚登上南城門看蒼山晚霞。</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">19:30</div>
-        <div class="tl-desc">古城民謠小酒館聽歌或逛夜市。</div>
-      </div>
-    </div>
-    <div class="hotel-tag"><strong>住宿：</strong>大理古城南門／西門附近精品客棧</div>
-  </div>
 
-  <!-- Day 4 -->
-  <div class="card">
-    <div class="day-header">
-      <span class="day-badge">Day 4 ｜ 3/20 (六)</span>
-      <span class="day-loc">蒼山秘境 ＆ 洱海西線生態廊道</span>
-    </div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-time">09:00 - 12:30</div>
-        <div class="tl-desc">前往<strong>蒼山洗馬潭索道</strong>（或感通索道＋寂照庵享用素齋），俯瞰洱海全景。</div>
+    <!-- Day 2 -->
+    <div class="card" id="day2">
+      <div class="card-header">
+        <div>
+          <span class="day-badge">DAY 2・2027/03/21 (日)</span>
+          <h3 class="card-title">上午：新門號＋工行東門＆建行改號 ／ 下午：華強北修機＋逛街</h3>
+        </div>
       </div>
-      <div class="tl-item">
-        <div class="tl-time">14:30 - 18:00</div>
-        <div class="tl-desc">前往<strong>洱海生態廊道</strong>（才村碼頭 ➔ 龍龕碼頭 ➔ 磻溪村 S 灣），騎行單車吹海風。</div>
-      </div>
-    </div>
-    <div class="hotel-tag"><strong>住宿：</strong>大理古城南門／西門附近精品客棧（續住）</div>
-  </div>
 
-  <!-- Day 5 -->
-  <div class="card">
-    <div class="day-header">
-      <span class="day-badge">Day 5 ｜ 3/21 (日)</span>
-      <span class="day-loc">喜洲古鎮 ➔ 雙廊古鎮（海景房）</span>
-    </div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-time">09:30</div>
-        <div class="tl-desc">退房並取租賃車輛（神州／一嗨租車可用新換發的大陸駕照自駕環海），沿環海西路北上。</div>
+      <div class="alert alert-warn">
+        <strong>🔑 週日銀行辦事關鍵提醒</strong>
+        銀行改號必須填入<strong>新的大陸手機號並當場收簡訊驗證</strong>，因此週日一早 <strong>09:00 先辦好電話卡</strong>，<strong>09:45 銀行開門前就去取號</strong>（週日銀行通常 09:30 或 10:00 營業，且屬輪休網點）。<br>
+        <strong>特別注意：</strong>工行<strong>「貸款帳戶原留電話」</strong>有時屬於個貸部系統權限，週日普通對私櫃檯萬一無法修改，請當場請櫃員幫您查明週一窗口，我們已在 <strong>3/22（一）09:00（正常上班日）</strong>預留好補辦時段！
       </div>
-      <div class="tl-item">
-        <div class="tl-time">10:30 - 14:30</div>
-        <div class="tl-desc">遊覽<strong>喜洲古鎮</strong>（轉角樓、嚴家大院、喜洲粑粑），3月中旬可見春季麥田與油菜花尾聲。</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">15:30 - 18:30</div>
-        <div class="tl-desc">抵達<strong>雙廊古鎮</strong>入住海景民宿，參觀太陽宮藝術空間，在海邊咖啡館看洱海日落。</div>
-      </div>
-    </div>
-    <div class="hotel-tag"><strong>住宿：</strong>雙廊古鎮一線海景民宿</div>
-  </div>
 
-  <!-- Day 6 -->
-  <div class="card">
-    <div class="day-header">
-      <span class="day-badge">Day 6 ｜ 3/22 (一)</span>
-      <span class="day-loc">自駕環海東路 ➔ 挖色 ➔ 理想邦</span>
-    </div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-time">10:00 - 12:30</div>
-        <div class="tl-desc">睡到自然醒享受海景早餐，自駕最美沿海公路<strong>環海東路</strong>，經小普陀、挖色水路拍照。</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">14:30 - 17:30</div>
-        <div class="tl-desc">前往海東<strong>理想邦（聖托里尼）</strong>或<strong>文筆村彩虹公路</strong>，拍出懸崖海景大片。</div>
-      </div>
-    </div>
-    <div class="hotel-tag"><strong>住宿：</strong>雙廊古鎮 或 海東文筆村海景民宿</div>
-  </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot rose"></div>
+          <div class="tl-time">09:00 – 09:45（前置任務・若週六晚未辦）</div>
+          <div class="tl-title">中國移動自辦營業廳 購買新電話卡</div>
+          <div class="tl-desc">
+            <strong>地點：</strong>高德地圖搜「<strong>中國移動(溝通100服務廳 / 東門營業廳)</strong>」，選可辦台胞證開卡的自辦大廳。<br>
+            <strong>重點：</strong>帶<strong>台胞證正本</strong>；當場測試新門號能收簡訊，並請櫃檯開通「<strong>國際及港澳台漫遊</strong>」（回台灣收銀行驗證碼必備）。
+          </div>
+        </div>
 
-  <!-- Day 7 -->
-  <div class="card">
-    <div class="day-header">
-      <span class="day-badge">Day 7 ｜ 3/23 (二)</span>
-      <span class="day-loc">大理 ➔ 昆明市區 ➔ 長水機場</span>
-    </div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-time">10:30</div>
-        <div class="tl-desc">退房前往大理站還車，搭乘中午高鐵返回昆明（約 2 小時）。</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">14:30 - 18:30</div>
-        <div class="tl-desc">昆明市區半日遊：逛<strong>翠湖公園</strong>、<strong>昆明老街</strong>，採買鮮花餅、普洱茶伴手禮。</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">20:00</div>
-        <div class="tl-desc">搭地鐵 6 號線前往長水機場周邊酒店入住，預約隔日一早 05:45 免費送機服務。</div>
-      </div>
-    </div>
-    <div class="hotel-tag"><strong>住宿：</strong>昆明長水機場周邊酒店（含免費接送機）</div>
-  </div>
+        <div class="tl-item">
+          <div class="tl-dot amber"></div>
+          <div class="tl-time">09:45 – 12:30（上午核心：先把銀行事全辦妥！）</div>
+          <div class="tl-title">① 工行東門更新貸款帳戶電話 ➔ ② 建行改預留電話</div>
+          <div class="tl-desc">
+            <em>建議週六晚或週日一早先用高德地圖或客服電話（工行95588／建行95533）確認「週日有營業之網點」！</em><br><br>
+            <strong>① 第一站：中國工商銀行（深圳東門支行）</strong><br>
+            • <strong>交通：</strong>住東門／老街步行即可，或搭地鐵 <span class="metro m2">2號線</span>「<strong>湖貝站</strong>」／<span class="metro m1">1號線</span>「<strong>老街站</strong>」（依高德導航至支行）。<br>
+            • <strong>辦理事項：</strong>取號告知櫃檯「持台胞證辦理：1. 銀行卡／手機銀行預留手機號更新、2. <strong>個人貸款帳戶原留聯繫電話變更</strong>（含還款帳戶與個貸通知電話）」。<br>
+            • <em>週日備案：</em>若週日櫃檯表示個貸系統須週一工作日個貸櫃檯處理，請先改好銀行卡電話並問清週一去找哪個樓層窗口，週一（3/22）09:00 準時補辦。<br><br>
+            <strong>② 第二站：中國建設銀行（東門／羅湖週日營業網點）</strong><br>
+            • <strong>交通：</strong>高德搜尋距離最近且<strong>週日有營業</strong>的建行網點（步行或搭1站地鐵／叫滴滴約10分鐘）。<br>
+            • <strong>辦理事項：</strong>持台胞證、建行卡與新電話卡，走人工櫃檯或智慧櫃員機（STM）核驗改為新預留手機號，並確認現場能收到建行驗證簡訊。
+          </div>
+        </div>
 
-  <!-- Day 8 -->
-  <div class="card">
-    <div class="day-header">
-      <span class="day-badge">Day 8 ｜ 3/24 (三)</span>
-      <span class="day-loc">昆明 ➔ 上海虹橋轉航廈 ➔ 台北松山</span>
-    </div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-time">08:00 - 10:55</div>
-        <div class="tl-desc">搭乘 MU5801 飛抵上海虹橋機場 <strong>T2 航廈</strong>。</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">11:15 - 12:15</div>
-        <div class="tl-desc"><strong>重要提醒：</strong>領取行李後，搭乘虹橋機場免費擺渡車（或地鐵10號線1站）由 <strong>T2 前往 T1 航廈</strong>，辦理國際／港澳台值機與出境安檢。</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">14:10 - 16:15</div>
-        <div class="tl-desc">搭乘 MU5097 返回台北松山機場 T1，圓滿結束旅程！</div>
-      </div>
-    </div>
-  </div>
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-time teal">12:30 – 13:30</div>
+          <div class="tl-title">午餐休息 ➔ 搭地鐵前往華強北</div>
+          <div class="tl-desc">
+            可在東門吃午餐後過去，或直接搭地鐵去華強北吃（九方購物中心／中航城君尚／振興路一帶美食極多）。<br>
+            <strong>🚇 地鐵路線：</strong><br>
+            • 從 <strong>老街站</strong> 搭 <span class="metro m1">1號線</span>（往機場東方向，3站）➔ 「<strong>華強路站</strong>」A/B 出口。<br>
+            • 或從 <strong>湖貝站 / 大劇院站</strong> 搭 <span class="metro m2">2號線</span>（2-3站）➔ 「<strong>華強北站</strong>」。
+          </div>
+        </div>
 
-  <!-- 貼心提醒 -->
-  <div id="tips" class="section-title">行前與旅遊貼心提醒</div>
-  <div class="card">
-    <div class="info-grid">
-      <div class="info-item">
-        <strong>🚗 租車提醒</strong>
-        新換發的大陸駕照在神州租車、一嗨租車等大型平台皆可直接線上認證（使用台胞證＋大陸駕照），建議行前先下載 App 註冊。
-      </div>
-      <div class="info-item">
-        <strong>✈️ 3/24 虹橋轉機注意</strong>
-        MU5801 停靠虹橋 <strong>T2</strong>，MU5097 從虹橋 <strong>T1</strong> 起飛，兩航廈不相通，中間預留 3 小時 15 分鐘非常充裕，但下機後請直接前往 T1 辦理出境手續，勿在 T2 逗留過久。
-      </div>
-      <div class="info-item">
-        <strong>🌤️ 3月中旬大理氣候</strong>
-        氣溫約 8°C – 21°C，早晚溫差大、紫外線極強且風大，務必採「洋蔥式穿法」，攜帶防風外套、墨鏡與高係數防曬乳。
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">13:30 – 18:30（下午安心專注華強北！）</div>
+          <div class="tl-title">修理華為 Mate 20 X 電源開關鍵 ＋ 大逛華強北</div>
+          <div class="tl-desc">
+            <strong>Step 1・先送修手機（一到先修最安心）：</strong><br>
+            ① <strong>華為官方授權服務中心</strong>（搜尋華強北／振興路附近門店）：原廠料件較安心，但 Mate 20 X 屬經典機型，建議先現場詢問有無「電源鍵排線」現貨，沒貨就立刻轉方案②。<br>
+            ② <strong>華強北現場快修</strong>：至<strong>「華強電子世界」</strong>或<strong>「飛揚時代 / 賽格通信市場」</strong>找有規模的現場維修攤位（更換電源鍵／開機排線約 <strong>20～40 分鐘</strong>立等可取）。<em>小技巧：談好總價再拆機，全程站在旁邊看著修完再測試鎖屏與重開機。</em><br><br>
+            <strong>Step 2・安心逛華強北（14:30–18:30 最熱鬧）：</strong><br>
+            修好手機後整個下午毫無壓力！推薦逛：<strong>賽格廣場</strong>（電腦與電子零件）、<strong>華強電子世界</strong>（手機配件、維修工具、3C周邊）、<strong>曼哈數碼廣場</strong>（行動電源、氮化鎵充電頭、保護貼、各類電子小物）。<br>
+            <em>⚠️ 留意：</em>電子批發市場多在 <strong>18:00～18:30 陸續打烊</strong>，想買的東西記得 18:00 前結帳。
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-time teal">18:30 – 21:00</div>
+          <div class="tl-title">華強北晚餐與回飯店整理</div>
+          <div class="tl-desc">可在華強北「中航城君尚」吃晚餐（椰子雞、潮汕牛肉火鍋或粵菜），再搭地鐵回飯店整理隔天週一辦駕照的全套證件。</div>
+        </div>
       </div>
     </div>
-  </div>
 
-</div>
+    <!-- Day 3 -->
+    <div class="card" id="day3">
+      <div class="card-header">
+        <div>
+          <span class="day-badge rose">DAY 3・2027/03/22 (一) 正常工作日</span>
+          <h3 class="card-title">台胞證駕照期滿換證（廈門轉深圳）➔ 晚班機飛昆明</h3>
+        </div>
+      </div>
+
+      <div class="alert alert-info">
+        <strong>📋 大陸駕照異地換證規則（原核發地：福建廈門）</strong>
+        3/22（週一）為正常上班日。在深圳辦理稱為<strong>「轉入＋期滿換證」</strong>（兩項可一次同步辦完，換發為深圳新證，免回廈門！）。台灣居民持台胞證，最標準且受理順暢的地點是<strong>「深圳市公安局交通警察支隊車輛管理所（西麗總所）」</strong>。
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot amber"></div>
+          <div class="tl-time">09:00 – 09:45（彈性預留）</div>
+          <div class="tl-title">【若週日未完成】09:00 衝工行東門個貸窗口補改貸款電話</div>
+          <div class="tl-desc">週一銀行個貸部門正常上班！若週日已全部辦妥，此段可睡飽後直接退房（行李先寄放酒店大廳）出發辦體檢。</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot rose"></div>
+          <div class="tl-time">09:30 – 11:30</div>
+          <div class="tl-title">Step 1：駕駛人體檢 ＋ 數碼相片採集回執</div>
+          <div class="tl-desc">
+            <strong>⚠️ 台胞證特別注意：</strong>車管所大廳的「全自動體檢拍照機」有時僅認大陸二代身分證！持台胞證建議：<br>
+            1. <strong>體檢：</strong>先到深圳駕駛人體檢定點醫院（如「羅湖區人民醫院」或「南山區人民醫院」駕駛人體檢科，現場拿台胞證體檢約15-30分鐘，結果會聯網並給紙本《身體條件證明》），或於西麗車管所人工醫療窗口確認。<br>
+            2. <strong>照片與回執：</strong>在醫院周邊或西麗車管所對面照相館拍《廣東省機動車駕駛證數碼相片回執》（約30-40元，跟老闆說辦駕照換證要回執＋白底1寸照）。
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot rose"></div>
+          <div class="tl-time">11:30 – 15:30（避開 12:00-14:00 午休）</div>
+          <div class="tl-title">Step 2：西麗車管所總所 辦理「轉入＋期滿換證」</div>
+          <div class="tl-desc">
+            <strong>📍 地址：</strong>南山區龍井路128號（深圳市車管所總所）<br>
+            <strong>🚇 地鐵路線：</strong>搭 <span class="metro m7">7號線</span> 至「<strong>龍井站</strong>」B 出口，沿龍珠大道步行約 10–12 分鐘（或出站叫滴滴 4 分鐘直達大門）。<br>
+            <strong>⏰ 辦公時間：</strong>週一至週五 09:00–12:00、14:00–18:00（中午休息兩小時，若 11:30 還沒排到，建議先在周邊吃午餐，13:45 進大廳排下午第一批）。<br>
+            <strong>🎒 窗口應備文件（缺一不可）：</strong><br>
+            1. <strong>台胞證正本</strong><br>
+            2. <strong>廈門大陸駕駛證正副本原件</strong><br>
+            3. <strong>飯店蓋章的《境外人員臨時住宿登記表》</strong><br>
+            4. <strong>駕駛人體檢表（身體條件證明）</strong><br>
+            5. <strong>駕駛證數碼相片回執 ＋ 白底1寸照片</strong><br>
+            <strong>💡 重要叮囑：</strong>因為您今晚 23:05 就要飛往昆明，受理時請務必跟工作人員說「<strong>我要現場領證（自取），不寄快遞</strong>」，繳工本費 10 元人民幣，約 30–60 分鐘即可現場領到新駕照！
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">16:30 – 19:30</div>
+          <div class="tl-title">返回酒店取行李 ＋ 晚餐</div>
+          <div class="tl-desc">從龍井站搭 <span class="metro m7">7號線</span> 回市區取行李並吃晚餐。</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">20:00 – 23:05</div>
+          <div class="tl-title">前往深圳寶安機場 T3 ➔ 飛往昆明</div>
+          <div class="tl-desc">
+            <strong>🚇 地鐵路線：</strong>市區轉搭 <span class="metro m11">11號線（機場快線）</span> 直達「<strong>機場站</strong>」（車公廟站上車約 32 分鐘、福田站約 36 分鐘），出站直接進 <strong>T3 航廈</strong>。<br>
+            建議 <strong>21:00 前</strong>抵達機場辦託運與安檢。<strong>23:05 祥鵬航空 8L9890</strong> 起飛，預計 <strong>3/23(二) 凌晨 01:40</strong> 抵達昆明長水機場。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 4 - 7 大理與昆明 -->
+    <h2 class="section-title" id="dali">🌊 大理・昆明行程規劃（2027/03/23 二 — 03/26 五）</h2>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <span class="day-badge teal">DAY 4・2027/03/23 (二)</span>
+          <h3 class="card-title">昆明高鐵赴大理 ➔ 大理古城慢生活</h3>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-time teal">01:40 – 08:30</div>
+          <div class="tl-title">抵達昆明長水機場 ➔ 酒店補眠</div>
+          <div class="tl-desc">下機後建議直接用滴滴叫車到「<strong>昆明火車站（昆明站）</strong>」旁酒店入住休息（車程約35分），醒來後走路去火車站最輕鬆！（提前在「鐵路12306 App」用台胞證買好 09:30～10:30 左右「<strong>昆明站 ➔ 大理站</strong>」高鐵票，車程約 2 小時）。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-time teal">10:00 – 12:30</div>
+          <div class="tl-title">高鐵抵達大理站 ➔ 入住古城南門周邊</div>
+          <div class="tl-desc">出大理站可叫滴滴（約30-35分，約40元）或搭景區直通車直達<strong>大理古城南門／人民路</strong>入住。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-time teal">14:30 – 21:00</div>
+          <div class="tl-title">大理古城漫步＋美食</div>
+          <div class="tl-desc">路線：<strong>古城南門 ➔ 五華樓 ➔ 復興路 ➔ 洋人街 ➔ 人民路 ➔ 床單廠藝術區</strong>。<br>晚餐推薦：雲南野生菌火鍋、白族酸辣魚、烤乳扇、手揉餌塊。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <span class="day-badge teal">DAY 5・2027/03/24 (三)</span>
+          <h3 class="card-title">洱海西岸文藝騎行（龍龕 ➔ S彎 ➔ 喜洲古鎮）</h3>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-time teal">08:00 – 11:30</div>
+          <div class="tl-title">龍龕碼頭晨景 ➔ 洱海生態廊道騎行 ➔ 磻溪 S 彎</div>
+          <div class="tl-desc">古城搭車 15 分鐘到「龍龕碼頭」（早晨光線柔和人少，水杉林配洱海極美）。在生態廊道租共享單車／觀光電動車沿湖向北騎行至網紅「磻溪 S 彎」。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-time teal">12:00 – 16:30</div>
+          <div class="tl-title">喜洲古鎮 ＋ 白族扎染體驗</div>
+          <div class="tl-desc">
+            叫車前往<strong>喜洲古鎮</strong>（3月下旬正值田野春意盎然）：吃現烤甜鹹<strong>喜洲粑粑</strong>、拍「轉角樓」與稻田麥浪，可順訪「藍續」或周城體驗白族非遺扎染手作，或去海舌生態公園散步。
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-time teal">17:30 – 20:30</div>
+          <div class="tl-title">返回大理古城晚餐＋民謠小酒館</div>
+          <div class="tl-desc">人民路、葉榆路上有許多質感餐廳與清吧，感受大理夜晚慵懶氛圍。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <span class="day-badge teal">DAY 6・2027/03/25 (四)</span>
+          <h3 class="card-title">蒼山纜車＋寂照庵 ➔ 洱海東岸雙廊看日落</h3>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-time teal">09:00 – 13:30</div>
+          <div class="tl-title">蒼山感通索道 ＋ 最美多肉寺廟「寂照庵」</div>
+          <div class="tl-desc">
+            上午搭蒼山<strong>感通索道</strong>（海拔較親民、風景佳；若想看高海拔雪景可選洗馬潭大索道），下山必訪<strong>寂照庵</strong>——滿院多肉植物與鮮花，中午可在寺內吃著名的 20 元自助齋飯（11:30-12:30，味道極佳且請勿浪費）。順路遠觀或打卡「崇聖寺三塔」經典倒影。
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-time teal">14:30 – 19:00</div>
+          <div class="tl-title">包車／打車遊洱海東岸（雙廊 ➔ 小普陀 ➔ 理想邦日落）</div>
+          <div class="tl-desc">
+            （週一剛領到換發的新大陸駕照，若想在大理租車自駕環海半日也很讚，或包車最輕鬆！）<br>
+            沿洱海東岸一路向南：<strong>雙廊古鎮</strong>（海邊咖啡廳喝下午茶看蒼山十九峰）➔ <strong>小普陀</strong> ➔ <strong>理想邦（聖托里尼風格海景山坡）</strong>看蒼山洱海日落絕景 ➔ 晚上回古城休息。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <span class="day-badge teal">DAY 7・2027/03/26 (五)</span>
+          <h3 class="card-title">大理悠閒上午 ➔ 高鐵返昆明市區</h3>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-time teal">09:30 – 13:30</div>
+          <div class="tl-title">興盛大橋拍照 ➔ 古城買伴手禮（鮮花餅）</div>
+          <div class="tl-desc">上午可去大理市區「興盛大橋」（歐式橋樑拍海鷗與海景），吃碗道地米線後領行李去大理站。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-time teal">14:30 – 16:30</div>
+          <div class="tl-title">高鐵：大理站 ➔ 昆明站（約2小時）</div>
+          <div class="tl-desc">抵達昆明後入住市中心（建議住<strong>東風廣場站 / 塘子巷站 / 翠湖公園</strong>附近，方便隔早搭機場地鐵）。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-time teal">17:30 – 21:00</div>
+          <div class="tl-title">昆明市區逛街＋晚餐</div>
+          <div class="tl-desc">散步<strong>翠湖公園、文化巷、南屏街、金馬碧雞坊</strong>；若愛花可搭地鐵去亞洲最大<strong>斗南花市</strong>（晚上最熱鬧）。晚餐吃過橋米線或汽鍋雞。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 8 & 9 上海轉機返台 -->
+    <h2 class="section-title" id="shanghai">🌃 上海轉機一晚與返台（2027/03/27 六 — 03/28 日）</h2>
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <span class="day-badge indigo">DAY 8 & 9・2027/03/27 (六) — 03/28 (日)</span>
+          <h3 class="card-title">昆明 ➔ 上海浦東領行李＋週六夜遊外灘 ➔ 返抵台北</h3>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">3/27 (六) 10:30 – 16:45</div>
+          <div class="tl-title">昆明市區赴機場 ➔ 飛往上海浦東 T2 (HO1100)</div>
+          <div class="tl-desc">
+            <strong>🚇 昆明地鐵：</strong>從「塘子巷站」或「東風廣場站」搭 <span class="metro m6">6號線</span> 直達「<strong>機場中心站</strong>」（約 45 分鐘），務必 <strong>11:45 前</strong>抵達長水機場。13:45 起飛，16:45 降落浦東 T2。
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot rose"></div>
+          <div class="tl-time">17:00 – 18:00</div>
+          <div class="tl-title">浦東 T2 提取託運行李 ＋ 安置行李</div>
+          <div class="tl-desc">
+            <strong>關鍵動作：</strong>下機後先至行李轉盤領取全部託運行李！<br>
+            • 若住<strong>浦東機場大眾空港賓館 / 機場旁酒店</strong>：先去飯店放好行李，再輕裝進市區。<br>
+            • 若住<strong>市區（如龍陽路、世紀大道、南京東路）</strong>：可搭 <strong>磁浮列車</strong>（8分鐘直達龍陽路，單程50元，持機票有時40元）轉 <span class="metro sh2">2號線</span> 至酒店放行李。
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">18:45 – 22:15</div>
+          <div class="tl-title">外灘 ✕ 南京東路週六夜景快閃＋上海本幫菜</div>
+          <div class="tl-desc">
+            搭地鐵 <span class="metro sh2">2號線</span> 至「<strong>南京東路站</strong>」出站步行 10 分鐘即達<strong>外灘</strong>，週六晚上氣氛極佳，欣賞陸家嘴三件套與萬國建築群夜景（外灘亮燈通常至 22:00）。晚餐可吃本幫菜、生煎包或蟹粉小籠。<br>
+            <em>注意末班車：</em>若住浦東機場，地鐵 <span class="metro sh2">2號線</span> 往浦東機場方向末班車約 <strong>22:00 左右</strong>（請先用高德查準確時間），錯過也能叫滴滴回機場（約 45-55 分鐘）。
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-time teal">3/28 (日) 06:30 – 11:00</div>
+          <div class="tl-title">浦東 T2 重新託運出境 ➔ 返抵台北桃園 (HO1309)</div>
+          <div class="tl-desc">
+            <strong>06:40 前務必抵達浦東 T2 航廈</strong>（國際/港澳台航班須重新託運行李、過海關安檢與出境查驗，週日早班高峰排隊較久）。<br>
+            <strong>09:00</strong> 吉祥航空 HO1309 起飛 ➔ <strong>11:00</strong> 抵達桃園國際機場 T1，圓滿回家！
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 實用 App -->
+    <h2 class="section-title" id="apps">📱 必裝實用 App 總整理</h2>
+    <div class="card">
+      <div class="grid-2">
+        <div class="sub-box">
+          <h4>🗺️ 導航與叫車</h4>
+          <ul class="clean">
+            <li><strong>高德地圖</strong>：查地鐵出口、銀行週末營業狀態、叫網約車（聚合多家平台超便宜）。</li>
+            <li><strong>滴滴出行</strong>：微信/支付寶內建小程式即可使用，免額外下載。</li>
+          </ul>
+        </div>
+        <div class="sub-box">
+          <h4>🚆 交通與證件</h4>
+          <ul class="clean">
+            <li><strong>鐵路 12306</strong>：預訂「昆明站 ➔ 大理站」往返高鐵，支援台胞證實名＋刷證直接進站。</li>
+            <li><strong>交管 12123</strong>：查詢廈門駕照違章紀錄與換證後電子駕照。</li>
+          </ul>
+        </div>
+        <div class="sub-box">
+          <h4>💳 支付與通訊</h4>
+          <ul class="clean">
+            <li><strong>支付寶 / 微信支付</strong>：綁台灣信用卡（單筆200元人民幣內免3%手續費）＋ 申領各城市地鐵「乘車碼」。</li>
+          </ul>
+        </div>
+        <div class="sub-box">
+          <h4>📞 緊急查詢電話</h4>
+          <ul class="clean">
+            <li>深圳交警車管諮詢：<strong>0755-83333333</strong></li>
+            <li>工行客服：<strong>95588</strong> ｜ 建行客服：<strong>95533</strong></li>
+            <li>中國移動客服：<strong>10086</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'trip_2027_checklist_v1';
+    const checkboxes = document.querySelectorAll('#checklist-container input[type="checkbox"]');
+
+    function loadChecks() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        checkboxes.forEach(cb => {
+          const id = cb.getAttribute('data-id');
+          if (saved[id]) cb.checked = true;
+        });
+      } catch (e) {}
+    }
+
+    function saveChecks() {
+      try {
+        const state = {};
+        checkboxes.forEach(cb => {
+          state[cb.getAttribute('data-id')] = cb.checked;
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function resetChecks() {
+      checkboxes.forEach(cb => cb.checked = false);
+      saveChecks();
+    }
+
+    checkboxes.forEach(cb => cb.addEventListener('change', saveChecks));
+    loadChecks();
+
+    // Highlight active nav pill on tap
+    document.querySelectorAll('.nav-pill').forEach(pill => {
+      pill.addEventListener('click', function() {
+        document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
 </body>
 </html>
